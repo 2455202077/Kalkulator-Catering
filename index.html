@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-orange-50/30">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIM Kalkulator Profit Katering Box</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            900: '#78350f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .transition-all-300 {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="h-full text-slate-800 flex flex-col justify-between">
+
+    <!-- HEADER / NAVIGASI -->
+    <header class="bg-white border-b border-orange-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-brand-500 text-white rounded-xl shadow-md shadow-brand-100">
+                        <i class="fa-solid fa-bowl-food text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 tracking-tight">CateringProfit-SIM</h1>
+                        <p class="text-xs text-slate-500">Sistem Informasi Manajemen Keuntungan Katering Box</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-100 text-brand-800">
+                        <span class="w-1.5 h-1.5 mr-1.5 bg-brand-500 rounded-full animate-ping"></span>
+                        Mode Usaha Tunggal
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- BANNER SELAMAT DATANG -->
+        <div class="bg-gradient-to-r from-amber-950 via-amber-900 to-brand-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl mb-8">
+            <div class="max-w-3xl">
+                <span class="text-xs font-semibold tracking-wider text-brand-400 uppercase">Aplikasi Pengambil Keputusan Keuangan</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-2">Manajemen Profit Katering Box Anda</h2>
+                <p class="text-amber-100/80 text-sm sm:text-base leading-relaxed">
+                    Sistem ini membantu Anda menghitung biaya bahan baku (HPP) per box, biaya operasional dapur, menentukan harga jual berbasis margin, dan memproyeksikan total pendapatan berdasarkan jumlah pesanan (*quantity*).
+                </p>
+            </div>
+        </div>
+
+        <!-- FORM KALKULATOR DAN HASIL -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- KOLOM KIRI & TENGAH: FORM INPUT DATA -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- KARTU 1: INPUT DATA BIAYA PER BOX -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-utensils text-brand-600 text-lg"></i>
+                            <h3 class="font-bold text-slate-900">1. Komponen Biaya per Satu (1) Box</h3>
+                        </div>
+                        <span class="px-3 py-1 bg-brand-50 text-brand-700 text-xs font-semibold rounded-md uppercase tracking-wider">
+                            Rincian HPP
+                        </span>
+                    </div>
+                    
+                    <!-- BAHAN BAKU UTAMA (PER BOX) -->
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Bahan Baku Makanan & Minuman (Beras, Lauk, Sayur)
+                            </label>
+                            <button onclick="addMaterialRow()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center space-x-1 transition-all-300">
+                                <i class="fa-solid fa-circle-plus"></i>
+                                <span>Tambah Bahan</span>
+                            </button>
+                        </div>
+                        <div id="material-list" class="space-y-3">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- KEMASAN & ALAT MAKAN (PER BOX) -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Kemasan & Alat Makan (Dus Box, Mika, Sendok, Tisu)
+                            </label>
+                            <button onclick="addPackagingRow()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center space-x-1 transition-all-300">
+                                <i class="fa-solid fa-circle-plus"></i>
+                                <span>Tambah Kemasan</span>
+                            </button>
+                        </div>
+                        <div id="packaging-list" class="space-y-3">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KARTU 2: DETAIL VOLUMETRIK & TARGET MARGIN -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="border-b border-slate-100 pb-4 mb-5 flex items-center space-x-2">
+                        <i class="fa-solid fa-sliders text-brand-600 text-lg"></i>
+                        <h3 class="font-bold text-slate-900">2. Detail Pesanan & Target Profit</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Nama Paket Katering -->
+                        <div class="md:col-span-1">
+                            <label for="item-name" class="block text-sm font-semibold text-slate-700 mb-2">Nama Menu / Paket</label>
+                            <div class="relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-receipt"></i>
+                                </div>
+                                <input type="text" id="item-name" class="block w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm transition-all-300" placeholder="Contoh: Paket Nasi Ayam Bakar">
+                            </div>
+                        </div>
+
+                        <!-- Jumlah Box (Qty Pesanan) -->
+                        <div>
+                            <label for="order-qty" class="block text-sm font-semibold text-slate-700 mb-2">Jumlah Pesanan (Box)</label>
+                            <div class="relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-box"></i>
+                                </div>
+                                <input type="number" id="order-qty" min="1" value="50" oninput="runCalculations()" class="block w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-bold transition-all-300">
+                            </div>
+                        </div>
+
+                        <!-- Target Margin Keuntungan -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="margin-range" class="block text-sm font-semibold text-slate-700">Margin Keuntungan</label>
+                                <span id="margin-val" class="text-sm font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded">35%</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <input type="range" id="margin-range" min="5" max="150" step="5" value="35" oninput="updateMarginValue(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-500">
+                                <input type="number" id="margin-number" min="5" max="150" value="35" oninput="updateMarginValue(this.value)" class="w-16 px-1.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 text-center font-bold text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                                <span class="text-sm font-bold text-slate-400">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BIAYA OPERASIONAL FLAT DAPUR (TAMBAHAN TOTAL) -->
+                    <div class="mt-6 pt-6 border-t border-slate-100">
+                        <div class="flex justify-between items-center mb-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    Biaya Operasional Dapur & Distribusi (Biaya Flat Total per Transaksi)
+                                </label>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Biaya tambahan keseluruhan seperti Ongkir total, sewa peralatan, atau gas tambahan.</p>
+                            </div>
+                            <button onclick="addOperationalRow()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center space-x-1 transition-all-300">
+                                <i class="fa-solid fa-circle-plus"></i>
+                                <span>Tambah Biaya</span>
+                            </button>
+                        </div>
+                        <div id="operational-list" class="space-y-3">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- KOLOM KANAN: ANALISIS PROFIT SECARA REAL-TIME -->
+            <div class="space-y-6">
+                
+                <div class="bg-white rounded-2xl shadow-lg border-2 border-brand-500 p-6 sticky top-24">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-chart-pie text-brand-600 text-lg"></i>
+                            <h3 class="font-bold text-slate-900">Hasil Analisis Profit</h3>
+                        </div>
+                        <span class="text-[10px] bg-brand-500 text-white font-bold px-2 py-0.5 rounded-full uppercase">Katering</span>
+                    </div>
+
+                    <!-- Indikator Output Hasil -->
+                    <div class="space-y-5">
+                        
+                        <!-- DETAIL HARGA SATUAN (PER BOX) -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase">Modal / Box</span>
+                                <span id="out-hpp-box" class="block text-sm font-bold text-slate-800 mt-1">Rp 0</span>
+                            </div>
+                            <div class="bg-amber-50/50 p-3 rounded-xl border border-brand-100 text-center">
+                                <span class="text-[10px] font-bold text-brand-700 uppercase">Harga Jual / Box</span>
+                                <span id="out-harga-box" class="block text-sm font-extrabold text-brand-600 mt-1">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <!-- TOTAL PROYEKSI KESELURUHAN -->
+                        <div class="space-y-3 pt-2 border-t border-slate-100">
+                            <!-- TOTAL MODAL (HPP TOTAL) -->
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-500 font-medium">Total Modal Produksi:</span>
+                                <span id="out-total-hpp" class="font-bold text-slate-800">Rp 0</span>
+                            </div>
+
+                            <!-- TOTAL OMSET (HARGA JUAL TOTAL) -->
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-500 font-medium">Total Pendapatan (Omset):</span>
+                                <span id="out-total-jual" class="font-extrabold text-slate-900 text-base">Rp 0</span>
+                            </div>
+
+                            <!-- ESTIMASI PROFIT BERSIH TOTAL -->
+                            <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-100 text-center mt-3">
+                                <span class="text-xs font-bold text-brand-700 uppercase tracking-wider block mb-1">Total Profit Bersih Terproyeksi</span>
+                                <div class="flex items-baseline justify-center space-x-1">
+                                    <span class="text-brand-600 text-sm font-bold">Rp</span>
+                                    <span id="out-total-profit" class="text-2xl font-black text-brand-600">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PROPORSI VISUAL (BAR CHART) -->
+                        <div class="pt-2">
+                            <span class="text-xs font-semibold text-slate-500 block mb-2">Proporsi Biaya vs Profit Bersih</span>
+                            <div class="w-full h-4 bg-slate-100 rounded-full flex overflow-hidden">
+                                <div id="bar-hpp" class="bg-slate-400 transition-all-300 flex items-center justify-center text-[9px] font-bold text-white" style="width: 60%">HPP</div>
+                                <div id="bar-profit" class="bg-brand-500 transition-all-300 flex items-center justify-center text-[9px] font-bold text-white" style="width: 40%">Profit</div>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px] text-slate-400 mt-1.5">
+                                <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-slate-400 mr-1"></span>Modal: <b id="bar-hpp-txt" class="ml-0.5 text-slate-600">60%</b></span>
+                                <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-brand-500 mr-1"></span>Profit: <b id="bar-profit-txt" class="ml-0.5 text-brand-600">40%</b></span>
+                            </div>
+                        </div>
+
+                        <!-- TOMBOL AKSI -->
+                        <div class="pt-2 grid grid-cols-2 gap-3">
+                            <button onclick="saveToHistory()" class="flex items-center justify-center space-x-2 py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all-300">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>Simpan Data</span>
+                            </button>
+                            <button onclick="resetInputs()" class="flex items-center justify-center space-x-2 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl font-bold text-sm transition-all-300">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span>Reset Form</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIWAYAT SIMULASI (DATABASE LOG MINI) -->
+        <div class="mt-12 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-4 mb-6 gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-orange-50 text-brand-600 rounded-lg">
+                        <i class="fa-solid fa-database text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Riwayat Transaksi SIM Katering</h3>
+                        <p class="text-xs text-slate-500">Database simulasi pesanan katering box yang tersimpan</p>
+                    </div>
+                </div>
+                <!-- Mini Stats Dashboard -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="px-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-center">
+                        <span class="block text-[10px] font-bold text-slate-400 uppercase">Jumlah Pesanan</span>
+                        <span id="stat-total-items" class="text-sm font-extrabold text-slate-800">0 Paket</span>
+                    </div>
+                    <div class="px-4 py-2 bg-amber-50 border border-brand-100 rounded-xl text-center">
+                        <span class="block text-[10px] font-bold text-brand-700 uppercase">Akumulasi Omset</span>
+                        <span id="stat-total-omset" class="text-sm font-extrabold text-brand-600">Rp 0</span>
+                    </div>
+                    <div class="px-4 py-2 bg-emerald-50 border border-emerald-100 rounded-xl text-center">
+                        <span class="block text-[10px] font-bold text-emerald-700 uppercase">Akumulasi Profit</span>
+                        <span id="stat-total-profit" class="text-sm font-extrabold text-brand-600">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW TABEL RIWAYAT -->
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 uppercase tracking-wider text-xs">
+                            <th class="px-4 py-3 font-bold rounded-l-lg">Paket Katering / Menu</th>
+                            <th class="px-4 py-3 font-bold text-right">Volume (Qty)</th>
+                            <th class="px-4 py-3 font-bold text-right">Modal / Box</th>
+                            <th class="px-4 py-3 font-bold text-right">Harga Jual / Box</th>
+                            <th class="px-4 py-3 font-bold text-right">Total Pendapatan</th>
+                            <th class="px-4 py-3 font-bold text-right text-brand-600">Total Profit Bersih</th>
+                            <th class="px-4 py-3 font-bold rounded-r-lg text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-rows" class="divide-y divide-slate-100">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="text-center py-10">
+                <div class="inline-flex p-3 bg-slate-100 text-slate-400 rounded-full mb-3">
+                    <i class="fa-solid fa-folder-open text-2xl"></i>
+                </div>
+                <h4 class="text-sm font-bold text-slate-700">Belum ada riwayat simulasi tersimpan</h4>
+                <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">Masukkan data bahan baku per box katering, tentukan kuantitas pesanan, lalu klik tombol "Simpan Data".</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- NOTIFIKASI TOAST FLOATING -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-24 opacity-0 transition-all-300 pointer-events-none">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-brand-400"></i>
+        <span id="toast-message" class="text-sm font-semibold">Tindakan berhasil!</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p>© 2026 CateringProfit-SIM. Aplikasi Manajemen Keuntungan Dapur Katering Sederhana.</p>
+            <div class="flex space-x-4">
+                <span class="hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-shield-halved mr-1"></i>Sesi Aman</span>
+                <span class="hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-circle-question mr-1"></i>Panduan Bisnis</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIC UTAMA JAVASCRIPT -->
+    <script>
+        // Preset Katering default
+        const cateringPreset = {
+            itemName: 'Paket Nasi Box Ayam Bakar Madu',
+            materials: [
+                { name: 'Beras Premium, Ayam Sayur, bumbu madu', cost: 18000 },
+                { name: 'Lauk Sampingan (Tahu, Tempe, Lalapan)', cost: 4000 },
+                { name: 'Sambal terasi dapur khas', cost: 2000 },
+                { name: 'Air Mineral Gelas', cost: 1000 }
+            ],
+            packagings: [
+                { name: 'Dus Box Katering Cetak Brand', cost: 3500 },
+                { name: 'Mika Plastik Sekat 5', cost: 1200 },
+                { name: 'Sendok, Garpu Plastik & Tisu kantong', cost: 800 }
+            ],
+            operations: [
+                { name: 'Transportasi pengiriman kurir mobil', cost: 100000 },
+                { name: 'Gas LPG & Air Dapur Bersih', cost: 40000 },
+                { name: 'Upah pembantu dapur (asisten)', cost: 150000 }
+            ],
+            defaultMargin: 35
+        };
+
+        // Global State Management
+        let currentState = {
+            materials: [],
+            packagings: [],
+            operations: [],
+            margin: 35,
+            history: []
+        };
+
+        // Format angka ke rupiah
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                maximumFractionDigits: 0
+            }).format(number);
+        }
+
+        // Jalankan saat load awal
+        window.onload = function() {
+            resetInputs();
+        };
+
+        // Reset Data Form dan Load Preset Awal
+        function resetInputs() {
+            currentState.materials = JSON.parse(JSON.stringify(cateringPreset.materials));
+            currentState.packagings = JSON.parse(JSON.stringify(cateringPreset.packagings));
+            currentState.operations = JSON.parse(JSON.stringify(cateringPreset.operations));
+            currentState.margin = cateringPreset.defaultMargin;
+
+            document.getElementById('item-name').value = cateringPreset.itemName;
+            document.getElementById('order-qty').value = 50;
+            updateMarginValue(cateringPreset.defaultMargin);
+
+            renderMaterialRows();
+            renderPackagingRows();
+            renderOperationalRows();
+            runCalculations();
+        }
+
+        // RENDER BARIS INPUT BAHAN BAKU
+        function renderMaterialRows() {
+            const container = document.getElementById('material-list');
+            container.innerHTML = '';
+            
+            currentState.materials.forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = "flex items-center space-x-3 p-3 bg-slate-50 border border-slate-200 rounded-xl transition-all-300 hover:border-slate-300";
+                row.innerHTML = `
+                    <div class="flex-grow">
+                        <input type="text" value="${item.name}" oninput="updateItem('materials', ${index}, 'name', this.value)" class="w-full bg-transparent font-medium text-slate-800 text-sm focus:outline-none focus:border-b focus:border-brand-500" placeholder="Bahan...">
+                    </div>
+                    <div class="flex items-center space-x-2 w-36">
+                        <span class="text-xs text-slate-400 font-semibold">Rp</span>
+                        <input type="number" value="${item.cost}" oninput="updateItem('materials', ${index}, 'cost', this.value)" class="w-full bg-transparent font-bold text-slate-800 text-sm focus:outline-none focus:border-b focus:border-brand-500 text-right" placeholder="Harga">
+                    </div>
+                    <button onclick="removeRow('materials', ${index})" class="text-slate-300 hover:text-rose-500 transition-all-300 px-1">
+                        <i class="fa-solid fa-trash-can text-sm"></i>
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // RENDER BARIS INPUT PACKAGING
+        function renderPackagingRows() {
+            const container = document.getElementById('packaging-list');
+            container.innerHTML = '';
+            
+            currentState.packagings.forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = "flex items-center space-x-3 p-3 bg-slate-50 border border-slate-200 rounded-xl transition-all-300 hover:border-slate-300";
+                row.innerHTML = `
+                    <div class="flex-grow">
+                        <input type="text" value="${item.name}" oninput="updateItem('packagings', ${index}, 'name', this.value)" class="w-full bg-transparent font-medium text-slate-800 text-sm focus:outline-none focus:border-b focus:border-brand-500" placeholder="Kemasan...">
+                    </div>
+                    <div class="flex items-center space-x-2 w-36">
+                        <span class="text-xs text-slate-400 font-semibold">Rp</span>
+                        <input type="number" value="${item.cost}" oninput="updateItem('packagings', ${index}, 'cost', this.value)" class="w-full bg-transparent font-bold text-slate-800 text-sm focus:outline-none focus:border-b focus:border-brand-500 text-right" placeholder="Harga">
+                    </div>
+                    <button onclick="removeRow('packagings', ${index})" class="text-slate-300 hover:text-rose-500 transition-all-300 px-1">
+                        <i class="fa-solid fa-trash-can text-sm"></i>
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // RENDER BARIS INPUT OPERASIONAL TOTAL
+        function renderOperationalRows() {
+            const container = document.getElementById('operational-list');
+            container.innerHTML = '';
+
+            currentState.operations.forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = "flex items-center space-x-3 p-3 bg-slate-50 border border-slate-200 rounded-xl transition-all-300 hover:border-slate-300";
+                row.innerHTML = `
+                    <div class="flex-grow">
+                        <input type="text" value="${item.name}" oninput="updateItem('operations', ${index}, 'name', this.value)" class="w-full bg-transparent font-medium text-slate-800 text-sm focus:outline-none focus:border-b focus:border-brand-500" placeholder="Deskripsi biaya operasional total...">
+                    </div>
+                    <div class="flex items-center space-x-2 w-36">
+                        <span class="text-xs text-slate-400 font-semibold">Rp</span>
+                        <input type="number" value="${item.cost}" oninput="updateItem('operations', ${index}, 'cost', this.value)" class="w-full bg-transparent font-bold text-slate-800 text-sm focus:outline-none focus:border-b focus:border-brand-500 text-right" placeholder="Biaya">
+                    </div>
+                    <button onclick="removeRow('operations', ${index})" class="text-slate-300 hover:text-rose-500 transition-all-300 px-1">
+                        <i class="fa-solid fa-trash-can text-sm"></i>
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // Update nilai properti pada array state
+        function updateItem(category, index, key, value) {
+            if (key === 'cost') {
+                currentState[category][index][key] = parseFloat(value) || 0;
+            } else {
+                currentState[category][index][key] = value;
+            }
+            runCalculations();
+        }
+
+        // Tambah Baris Baru
+        function addMaterialRow() {
+            currentState.materials.push({ name: 'Bahan Baru', cost: 0 });
+            renderMaterialRows();
+            runCalculations();
+        }
+
+        function addPackagingRow() {
+            currentState.packagings.push({ name: 'Kemasan Baru', cost: 0 });
+            renderPackagingRows();
+            runCalculations();
+        }
+
+        // Tambah Biaya Operasional Total
+        function addOperationalRow() {
+            currentState.operations.push({ name: 'Biaya Tambahan Baru', cost: 0 });
+            renderOperationalRows();
+            runCalculations();
+        }
+
+        // Hapus Baris
+        function removeRow(category, index) {
+            currentState[category].splice(index, 1);
+            if (category === 'materials') renderMaterialRows();
+            if (category === 'packagings') renderPackagingRows();
+            if (category === 'operations') renderOperationalRows();
+            runCalculations();
+        }
+
+        // Mengubah target margin keuntungan
+        function updateMarginValue(val) {
+            const parsedVal = Math.min(Math.max(parseInt(val) || 0, 5), 150);
+            currentState.margin = parsedVal;
+            
+            document.getElementById('margin-range').value = parsedVal;
+            document.getElementById('margin-number').value = parsedVal;
+            document.getElementById('margin-val').innerText = `${parsedVal}%`;
+            
+            runCalculations();
+        }
+
+        // ALUR PERHITUNGAN MATEMATIKA BISNIS KATERING
+        function runCalculations() {
+            const orderQty = Math.max(parseInt(document.getElementById('order-qty').value) || 0, 1);
+
+            // 1. Biaya variabel per box (Bahan Baku + Kemasan)
+            const materialsPerBox = currentState.materials.reduce((sum, item) => sum + item.cost, 0);
+            const packagingPerBox = currentState.packagings.reduce((sum, item) => sum + item.cost, 0);
+            const variableCostPerBox = materialsPerBox + packagingPerBox;
+
+            // 2. Biaya operasional tetap/flat dapur (Biaya global yang tidak tergantung per box langsung)
+            const totalOperationalFlat = currentState.operations.reduce((sum, item) => sum + item.cost, 0);
+
+            // 3. Distribusi biaya tetap per box
+            const fixedCostPerBox = orderQty > 0 ? (totalOperationalFlat / orderQty) : 0;
+
+            // 4. HPP per Box (Biaya Variabel + Distribusi Biaya Tetap)
+            const hppPerBox = Math.round(variableCostPerBox + fixedCostPerBox);
+
+            // 5. Rekomendasi harga jual per box menggunakan margin target
+            const recommendedPricePerBox = Math.round(hppPerBox * (1 + (currentState.margin / 100)));
+
+            // 6. Pendapatan total (Omset) & Total HPP
+            const totalRevenue = recommendedPricePerBox * orderQty;
+            const totalProductionCost = hppPerBox * orderQty;
+
+            // 7. Estimasi Keuntungan Bersih Total
+            const totalCleanProfit = totalRevenue - totalProductionCost;
+
+            // Tampilkan Ke Output Satuan Box
+            document.getElementById('out-hpp-box').innerText = formatRupiah(hppPerBox);
+            document.getElementById('out-harga-box').innerText = formatRupiah(recommendedPricePerBox);
+
+            // Tampilkan Ke Output Proyeksi Transaksi Total
+            document.getElementById('out-total-hpp').innerText = formatRupiah(totalProductionCost);
+            document.getElementById('out-total-jual').innerText = formatRupiah(totalRevenue);
+            document.getElementById('out-total-profit').innerText = formatRupiah(totalCleanProfit).replace("Rp", "");
+
+            // Mengupdate Progress Bar Pembagian Biaya vs Profit
+            if (totalRevenue > 0) {
+                const hppPercentage = Math.round((totalProductionCost / totalRevenue) * 100);
+                const profitPercentage = 100 - hppPercentage;
+
+                const barHpp = document.getElementById('bar-hpp');
+                const barProfit = document.getElementById('bar-profit');
+
+                barHpp.style.width = `${hppPercentage}%`;
+                barProfit.style.width = `${profitPercentage}%`;
+
+                barHpp.innerText = hppPercentage > 15 ? `${hppPercentage}%` : '';
+                barProfit.innerText = profitPercentage > 15 ? `${profitPercentage}%` : '';
+
+                document.getElementById('bar-hpp-txt').innerText = `${hppPercentage}%`;
+                document.getElementById('bar-profit-txt').innerText = `${profitPercentage}%`;
+            } else {
+                document.getElementById('bar-hpp').style.width = '50%';
+                document.getElementById('bar-profit').style.width = '50%';
+                document.getElementById('bar-hpp').innerText = '0%';
+                document.getElementById('bar-profit').innerText = '0%';
+                document.getElementById('bar-hpp-txt').innerText = '0%';
+                document.getElementById('bar-profit-txt').innerText = '0%';
+            }
+        }
+
+        // SIMPAN DATA KE TABEL RIWAYAT
+        function saveToHistory() {
+            const itemName = document.getElementById('item-name').value.trim();
+            if (!itemName) {
+                showToast("Tolong tulis nama menu atau paket terlebih dahulu!", "fa-solid fa-circle-exclamation text-rose-500");
+                return;
+            }
+
+            const orderQty = Math.max(parseInt(document.getElementById('order-qty').value) || 0, 1);
+
+            // Perhitungan ulang cepat untuk divalidasi
+            const materialsPerBox = currentState.materials.reduce((sum, item) => sum + item.cost, 0);
+            const packagingPerBox = currentState.packagings.reduce((sum, item) => sum + item.cost, 0);
+            const totalOperationalFlat = currentState.operations.reduce((sum, item) => sum + item.cost, 0);
+
+            const hppPerBox = Math.round((materialsPerBox + packagingPerBox) + (totalOperationalFlat / orderQty));
+            const recommendedPricePerBox = Math.round(hppPerBox * (1 + (currentState.margin / 100)));
+
+            const totalRevenue = recommendedPricePerBox * orderQty;
+            const totalProductionCost = hppPerBox * orderQty;
+            const totalCleanProfit = totalRevenue - totalProductionCost;
+
+            const historyItem = {
+                itemName: itemName,
+                qty: orderQty,
+                hppBox: hppPerBox,
+                priceBox: recommendedPricePerBox,
+                totalRevenue: totalRevenue,
+                totalProfit: totalCleanProfit,
+                timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+            };
+
+            currentState.history.push(historyItem);
+            
+            updateHistoryTable();
+            updateHistoryStats();
+            showToast("Transaksi katering sukses disimpan ke database!", "fa-solid fa-cloud-arrow-up text-emerald-400");
+        }
+
+        // UPDATE TABEL RIWAYAT
+        function updateHistoryTable() {
+            const tbody = document.getElementById('history-rows');
+            const emptyState = document.getElementById('empty-state');
+            
+            tbody.innerHTML = '';
+
+            if (currentState.history.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            currentState.history.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-amber-50/20 transition-all-300 text-xs sm:text-sm";
+                tr.innerHTML = `
+                    <td class="px-4 py-3 font-bold text-slate-900">
+                        ${item.itemName}
+                        <span class="block text-[10px] text-slate-400 font-normal">Disimpan pukul ${item.timestamp}</span>
+                    </td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-700">${item.qty} Box</td>
+                    <td class="px-4 py-3 text-right font-medium text-slate-600">${formatRupiah(item.hppBox)}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-brand-600 bg-brand-50/30">${formatRupiah(item.priceBox)}</td>
+                    <td class="px-4 py-3 text-right font-extrabold text-slate-900">${formatRupiah(item.totalRevenue)}</td>
+                    <td class="px-4 py-3 text-right font-black text-brand-600 bg-emerald-50/30">${formatRupiah(item.totalProfit)}</td>
+                    <td class="px-4 py-3 text-center">
+                        <button onclick="deleteHistory(${index})" class="text-rose-500 hover:text-rose-700 font-bold p-1 transition-all-300">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // UPDATE TOTAL STATISTIK AKUMULASI
+        function updateHistoryStats() {
+            const totalItems = currentState.history.length;
+            const totalOmset = currentState.history.reduce((sum, item) => sum + item.totalRevenue, 0);
+            const totalProfit = currentState.history.reduce((sum, item) => sum + item.totalProfit, 0);
+
+            document.getElementById('stat-total-items').innerText = `${totalItems} Paket`;
+            document.getElementById('stat-total-omset').innerText = formatRupiah(totalOmset);
+            document.getElementById('stat-total-profit').innerText = formatRupiah(totalProfit);
+        }
+
+        // HAPUS DATA RIWAYAT
+        function deleteHistory(index) {
+            currentState.history.splice(index, 1);
+            updateHistoryTable();
+            updateHistoryStats();
+            showToast("Satu riwayat berhasil dihapus.", "fa-solid fa-trash-can text-amber-500");
+        }
+
+        // ANIMASI TOAST FLOATING
+        function showToast(message, iconClass = "fa-solid fa-circle-check text-brand-400") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+            toastIcon.className = iconClass;
+
+            toast.className = "fixed bottom-6 right-6 z-50 bg-slate-950 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 transform translate-y-0 opacity-100 transition-all-300";
+            
+            setTimeout(() => {
+                toast.className = "fixed bottom-6 right-6 z-50 bg-slate-950 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 transform translate-y-24 opacity-0 transition-all-300 pointer-events-none";
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
